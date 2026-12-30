@@ -34,16 +34,15 @@ const Work = () => {
             padding;
         }
 
-        setTranslateX();
-
-        const workSectionHeight = window.innerHeight;
-        const properEndValue = translateX + workSectionHeight;
 
         const tl = gsap.timeline({
           scrollTrigger: {
             trigger: ".work-section",
             start: "top top",
-            end: `+=${properEndValue}`,
+            end: () => {
+              setTranslateX();
+              return `+=${translateX + window.innerHeight}`;
+            },
             scrub: true,
             pin: true,
             pinSpacing: true,
@@ -52,7 +51,7 @@ const Work = () => {
           },
         });
 
-        tl.to(".work-flex", { x: -translateX, ease: "none" });
+        tl.to(".work-flex", { x: () => -translateX, ease: "none" });
 
         return () => {
           tl.kill();

@@ -229,3 +229,8 @@
     justify-content: left;
   }
 }
+@media only screen and (max-width: 359px) {
+  .career-info-in {
+    flex-direction: column;
+  }
+}

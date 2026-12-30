@@ -14,10 +14,12 @@ import Education from "./Education";
 import ErrorBoundary from "./ErrorBoundary";
 import Landing from "./Landing";
 import Navbar from "./Navbar";
+import Projectory from "./Projectory";
 import SocialIcons from "./SocialIcons";
 import WhatIDo from "./WhatIDo";
 import Work from "./Work";
 import { setAllTimeline } from "./utils/GsapScroll";
+import { onResize } from "./utils/onResize";
 import setSplitText from "./utils/splitText";
 
 const TechStack = lazy(() => import("./TechStack"));
@@ -28,16 +30,16 @@ const MainContainer = ({ children }: PropsWithChildren) => {
   );
 
   useEffect(() => {
-    const resizeHandler = () => {
+    // Lines can only be measured once the font is in.
+    document.fonts
+      .load('600 16px "Geist"')
+      .catch(() => null)
+      .then(setSplitText);
+    return onResize(() => {
       setSplitText();
       setIsDesktopView(window.innerWidth > 1024);
-    };
-    resizeHandler();
-    window.addEventListener("resize", resizeHandler);
-    return () => {
-      window.removeEventListener("resize", resizeHandler);
-    };
-  }, [isDesktopView]);
+    });
+  }, []);
 
   useEffect(() => {
     setAllTimeline();
@@ -74,6 +76,7 @@ const MainContainer = ({ children }: PropsWithChildren) => {
             <About />
             <WhatIDo />
             <Career />
+            <Projectory />
             <Work />
             {isDesktopView && (
               <div className="techstack" ref={techStackRef}>

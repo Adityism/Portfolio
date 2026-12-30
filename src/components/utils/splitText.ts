@@ -22,6 +22,7 @@ export default function setSplitText() {
   paras.forEach((para: ParaElement) => {
     para.classList.add("visible");
     if (para.anim) {
+      para.anim.scrollTrigger?.kill();
       para.anim.progress(1).kill();
       para.split?.revert();
     }
@@ -50,6 +51,7 @@ export default function setSplitText() {
   });
   titles.forEach((title: ParaElement) => {
     if (title.anim) {
+      title.anim.scrollTrigger?.kill();
       title.anim.progress(1).kill();
       title.split?.revert();
     }
@@ -75,6 +77,4 @@ export default function setSplitText() {
       }
     );
   });
-
-  ScrollTrigger.addEventListener("refresh", () => setSplitText());
 }

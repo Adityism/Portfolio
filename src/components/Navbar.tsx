@@ -4,6 +4,8 @@ import HoverLinks from "./HoverLinks";
 import { gsap } from "gsap";
 import { ScrollSmoother } from "gsap/ScrollSmoother";
 import "./styles/Navbar.css";
+import { onResize } from "./utils/onResize";
+import { RESUME_URL } from "../data/links";
 
 gsap.registerPlugin(ScrollSmoother, ScrollTrigger);
 export let smoother: ScrollSmoother;
@@ -13,7 +15,7 @@ const Navbar = () => {
     smoother = ScrollSmoother.create({
       wrapper: "#smooth-wrapper",
       content: "#smooth-content",
-      smooth: 1.7,
+      smooth: 1,
       speed: 1.7,
       effects: true,
       autoResize: true,
@@ -23,7 +25,7 @@ const Navbar = () => {
     smoother.scrollTop(0);
     smoother.paused(true);
 
-    const links = document.querySelectorAll(".header ul a");
+    const links = document.querySelectorAll(".header ul a[data-href]");
     links.forEach((elem) => {
       const element = elem as HTMLAnchorElement;
       element.addEventListener("click", (e) => {
@@ -35,9 +37,8 @@ const Navbar = () => {
       });
     });
 
-    window.addEventListener("resize", () => {
-      ScrollSmoother.refresh(true);
-    });
+    // Later than the other resize handlers, so it measures the final layout.
+    return onResize(() => ScrollSmoother.refresh(true), 300);
   }, []);
 
   return (
@@ -67,6 +68,11 @@ const Navbar = () => {
           <li>
             <a data-href="#contact" href="#contact">
               <HoverLinks text="CONTACT" />
+            </a>
+          </li>
+          <li className="nav-resume">
+            <a href={RESUME_URL} target="_blank" rel="noopener noreferrer">
+              <HoverLinks text="RESUME" />
             </a>
           </li>
         </ul>

@@ -1,29 +1,6 @@
-import { useEffect, useRef } from "react";
 import "./styles/WhatIDo.css";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 const WhatIDo = () => {
-  const containerRef = useRef<(HTMLDivElement | null)[]>([]);
-  const setRef = (el: HTMLDivElement | null, index: number) => {
-    containerRef.current[index] = el;
-  };
-  useEffect(() => {
-    if (ScrollTrigger.isTouch) {
-      containerRef.current.forEach((container) => {
-        if (container) {
-          container.classList.remove("what-noTouch");
-          container.addEventListener("click", () => handleClick(container));
-        }
-      });
-    }
-    return () => {
-      containerRef.current.forEach((container) => {
-        if (container) {
-          container.removeEventListener("click", () => handleClick(container));
-        }
-      });
-    };
-  }, []);
   return (
     <div className="whatIDO">
       <div className="what-box">
@@ -58,10 +35,7 @@ const WhatIDo = () => {
               />
             </svg>
           </div>
-          <div
-            className="what-content what-noTouch"
-            ref={(el) => setRef(el, 0)}
-          >
+          <div className="what-content">
             <div className="what-border1">
               <svg height="100%">
                 <line
@@ -87,32 +61,30 @@ const WhatIDo = () => {
             <div className="what-corner"></div>
 
             <div className="what-content-in">
-              <h3>DEVELOP</h3>
-              <h4>Description</h4>
+              <h3>AI &amp; ML</h3>
               <p>
-                Build scalable backends, REST APIs, and data pipelines that take
-                AI models into production.
+                Assistants that answer from real sources, agents that remember,
+                and models that read documents and catch fraud.
               </p>
-              <h5>Skillset & tools</h5>
+              <h5>Skills & tools</h5>
               <div className="what-content-flex">
-                <div className="what-tags">Python</div>
-                <div className="what-tags">SQL</div>
-                <div className="what-tags">C++</div>
-                <div className="what-tags">Java</div>
-                <div className="what-tags">FastAPI</div>
-                <div className="what-tags">Flask</div>
-                <div className="what-tags">REST APIs</div>
-                <div className="what-tags">MongoDB</div>
-                <div className="what-tags">PostgreSQL</div>
-                <div className="what-tags">BigQuery</div>
+                <div className="what-tags">LLM Fine-tuning</div>
+                <div className="what-tags">RAG</div>
+                <div className="what-tags">Agent Memory</div>
+                <div className="what-tags">Knowledge Graphs</div>
+                <div className="what-tags">NER</div>
+                <div className="what-tags">Sentence-BERT</div>
+                <div className="what-tags">Fraud Detection</div>
+                <div className="what-tags">PyTorch</div>
+                <div className="what-tags">TensorFlow</div>
+                <div className="what-tags">Transformers</div>
+                <div className="what-tags">Hugging Face</div>
+                <div className="what-tags">LangChain</div>
+                <div className="what-tags">scikit-learn</div>
               </div>
-              <div className="what-arrow"></div>
             </div>
           </div>
-          <div
-            className="what-content what-noTouch"
-            ref={(el) => setRef(el, 1)}
-          >
+          <div className="what-content">
             <div className="what-border1">
               <svg height="100%">
                 <line
@@ -128,26 +100,27 @@ const WhatIDo = () => {
             </div>
             <div className="what-corner"></div>
             <div className="what-content-in">
-              <h3>AUTOMATE</h3>
-              <h4>Description</h4>
+              <h3>PRODUCTION</h3>
               <p>
-                Turn business problems into AI workflows, from fraud detection to
-                document intelligence and retrieval-augmented assistants.
+                The APIs, data pipelines, and automated workflows that put those
+                models to work inside a business.
               </p>
-              <h5>Skillset & tools</h5>
+              <h5>Skills & tools</h5>
               <div className="what-content-flex">
-                <div className="what-tags">PyTorch</div>
-                <div className="what-tags">TensorFlow</div>
-                <div className="what-tags">Transformers</div>
-                <div className="what-tags">Hugging Face</div>
-                <div className="what-tags">LangChain</div>
-                <div className="what-tags">RAG</div>
-                <div className="what-tags">scikit-learn</div>
+                <div className="what-tags">Python</div>
+                <div className="what-tags">SQL</div>
+                <div className="what-tags">Java</div>
+                <div className="what-tags">C++</div>
+                <div className="what-tags">FastAPI</div>
+                <div className="what-tags">Flask</div>
+                <div className="what-tags">REST APIs</div>
                 <div className="what-tags">Vertex AI</div>
+                <div className="what-tags">BigQuery</div>
+                <div className="what-tags">PostgreSQL</div>
+                <div className="what-tags">MongoDB</div>
                 <div className="what-tags">Docker</div>
                 <div className="what-tags">n8n</div>
               </div>
-              <div className="what-arrow"></div>
             </div>
           </div>
         </div>
@@ -157,18 +130,3 @@ const WhatIDo = () => {
 };
 
 export default WhatIDo;
-
-function handleClick(container: HTMLDivElement) {
-  container.classList.toggle("what-content-active");
-  container.classList.remove("what-sibling");
-  if (container.parentElement) {
-    const siblings = Array.from(container.parentElement.children);
-
-    siblings.forEach((sibling) => {
-      if (sibling !== container) {
-        sibling.classList.remove("what-content-active");
-        sibling.classList.toggle("what-sibling");
-      }
-    });
-  }
-}

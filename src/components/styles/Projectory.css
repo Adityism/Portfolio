@@ -1,0 +1,73 @@
+.projectory-section {
+  position: relative;
+  margin: auto;
+  padding: 60px 0;
+}
+.projectory-container {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 40px;
+  align-items: center;
+}
+.projectory-section h2 {
+  font-size: 40px;
+  line-height: 1.1;
+  font-weight: 400;
+  margin: 0;
+}
+.projectory-section h2 > span {
+  color: var(--accentColor);
+}
+.projectory-section p {
+  font-size: 18px;
+  font-weight: 300;
+  max-width: 520px;
+  margin: 24px 0;
+}
+.projectory-section ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.projectory-section li {
+  font-size: 14px;
+  padding: 4px 12px;
+  background-color: rgba(255, 255, 255, 0.15);
+  border: 1px solid #ffffff50;
+  border-radius: 30px;
+}
+.projectory-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 30px;
+  padding: 4px 0;
+  font-size: 20px;
+  border-bottom: 1px solid #ccc;
+}
+.projectory-section img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+@media only screen and (max-width: 900px) {
+  .projectory-container {
+    width: calc(100% - 25px);
+  }
+}
+@media only screen and (min-width: 1025px) {
+  .projectory-section {
+    padding: 60px 0 160px;
+  }
+  .projectory-container {
+    grid-template-columns: 5fr 6fr;
+    gap: 60px;
+  }
+  .projectory-section h2 {
+    font-size: 50px;
+  }
+}

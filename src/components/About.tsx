@@ -6,11 +6,12 @@ const About = () => {
       <div className="about-me">
         <h3 className="title">About Me</h3>
         <p className="para">
-          I’m Aditya Goyal, an AI Engineer building enterprise AI products across
-          fraud detection, workflow automation, and solution engineering. I turn
-          business problems into scalable AI solutions, working across
-          engineering, product, and client-facing teams, with a focus on APIs and
-          automation.
+          I’m Aditya Goyal, an AI Engineer who takes models from notebook to
+          production. I’ve fine-tuned LLaMA for real-time question answering,
+          given agents a memory that knows when a fact was true, and built
+          fraud detection that automates business decisions. Today I design AI
+          solutions for enterprise and Fortune 500 clients at GreyB, and I
+          founded Projectory Labs.
         </p>
       </div>
     </div>

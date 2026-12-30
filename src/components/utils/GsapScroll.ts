@@ -1,14 +1,22 @@
 import * as THREE from "three";
 import gsap from "gsap";
 
+let charTimelines: gsap.core.Timeline[] = [];
+let pageTimelines: gsap.core.Timeline[] = [];
+
+// Rewinds before killing, so rebuilt timelines start from the original values.
+function clearTimelines(timelines: gsap.core.Timeline[]) {
+  [...timelines].reverse().forEach((timeline) => {
+    timeline.scrollTrigger?.kill();
+    timeline.progress(0).kill();
+  });
+}
+
 export function setCharTimeline(
   character: THREE.Object3D<THREE.Object3DEventMap> | null,
   camera: THREE.PerspectiveCamera
 ) {
-  let intensity: number = 0;
-  setInterval(() => {
-    intensity = Math.random();
-  }, 200);
+  clearTimelines(charTimelines);
   const tl1 = gsap.timeline({
     scrollTrigger: {
       trigger: ".landing-section",
@@ -36,6 +44,7 @@ export function setCharTimeline(
       invalidateOnRefresh: true,
     },
   });
+  charTimelines = [tl1, tl2, tl3];
   let screenLight: any, monitor: any;
   character?.children.forEach((object: any) => {
     if (object.name === "Plane004") {
@@ -52,8 +61,9 @@ export function setCharTimeline(
       object.material.transparent = true;
       object.material.opacity = 0;
       object.material.emissive.set("#C8BFFF");
+      gsap.killTweensOf(object.material);
       gsap.timeline({ repeat: -1, repeatRefresh: true }).to(object.material, {
-        emissiveIntensity: () => intensity * 8,
+        emissiveIntensity: () => Math.random() * 8,
         duration: () => Math.random() * 0.6,
         delay: () => Math.random() * 0.1,
       });
@@ -118,21 +128,11 @@ export function setCharTimeline(
         .fromTo(".whatIDO", { y: 0 }, { y: "15%", duration: 2 }, 0)
         .to(character.rotation, { x: -0.04, duration: 2, delay: 1 }, 0);
     }
-  } else {
-    if (character) {
-      const tM2 = gsap.timeline({
-        scrollTrigger: {
-          trigger: ".what-box-in",
-          start: "top 70%",
-          end: "bottom top",
-        },
-      });
-      tM2.to(".what-box-in", { display: "flex", duration: 0.1, delay: 0 }, 0);
-    }
   }
 }
 
 export function setAllTimeline() {
+  clearTimelines(pageTimelines);
   const careerTimeline = gsap.timeline({
     scrollTrigger: {
       trigger: ".career-section",
@@ -142,6 +142,7 @@ export function setAllTimeline() {
       invalidateOnRefresh: true,
     },
   });
+  pageTimelines = [careerTimeline];
   careerTimeline
     .fromTo(
       ".career-timeline",

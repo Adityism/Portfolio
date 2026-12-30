@@ -130,6 +130,17 @@ function Pointer({ vec = new THREE.Vector3(), isActive }: PointerProps) {
 
 const TechStack = () => {
   const [isActive, setIsActive] = useState(false);
+  const [isVisible, setIsVisible] = useState(true);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+
+  // Pause physics and drawing while the scene is off screen.
+  useEffect(() => {
+    const observer = new IntersectionObserver(([entry]) =>
+      setIsVisible(entry.isIntersecting)
+    );
+    if (canvasRef.current) observer.observe(canvasRef.current);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -150,7 +161,7 @@ const TechStack = () => {
         }, 1000);
       });
     });
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => {
       window.removeEventListener("scroll", handleScroll);
     };
@@ -172,6 +183,9 @@ const TechStack = () => {
 
   return (
     <Canvas
+      ref={canvasRef}
+      frameloop={isVisible ? "always" : "never"}
+      dpr={[1, 1.5]}
       shadows
       gl={{ alpha: true, stencil: false, depth: false, antialias: false }}
       camera={{ position: [0, 0, 20], fov: 32.5, near: 1, far: 100 }}
@@ -205,7 +219,7 @@ const TechStack = () => {
         environmentRotation={[0, 4, 2]}
       />
       <EffectComposer enableNormalPass={false}>
-        <N8AO color="#0f002c" aoRadius={2} intensity={1.15} />
+        <N8AO halfRes quality="performance" color="#0f002c" aoRadius={2} intensity={1.15} />
       </EffectComposer>
     </Canvas>
   );

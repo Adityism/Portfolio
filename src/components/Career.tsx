@@ -9,6 +9,13 @@ const jobs = [
       "Partner with enterprise and Fortune 500 clients to turn complex business requirements into AI-driven technical solutions, and build Java-based workflows that automate their tasks.",
   },
   {
+    company: "Projectory Labs",
+    role: "Founder",
+    dates: "Jan'25 – Present",
+    summary:
+      "Founded a digital agency that builds websites, custom software, AI agents, and business automation for clients.",
+  },
+  {
     company: "OrazoX",
     role: "Machine Learning Intern",
     dates: "Sep'25 – Jan'26",

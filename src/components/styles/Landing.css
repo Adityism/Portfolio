@@ -245,6 +245,15 @@ h2.landing-info-h2 {
   top: 0;
   left: 0;
 }
+@media screen and (max-width: 1024px) {
+  .landing-circle1,
+  .landing-circle2 {
+    animation: none;
+  }
+  .landing-circle1 {
+    transform: translate(-95%, -75%);
+  }
+}
 @media screen and (min-width: 500px) {
   .landing-circle2 {
     display: block;
