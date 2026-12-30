@@ -15,7 +15,7 @@ export default function handleResize(
   renderer.setSize(width, height);
   camera.aspect = width / height;
   camera.updateProjectionMatrix();
-  const workTrigger = ScrollTrigger.getById("work");
+  const workTrigger = ScrollTrigger.getById("work-desktop");
   ScrollTrigger.getAll().forEach((trigger) => {
     if (trigger != workTrigger) {
       trigger.kill();

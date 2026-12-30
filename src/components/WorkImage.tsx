@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { MdArrowOutward } from "react-icons/md";
+import { useLoading } from "../context/LoadingProvider";
 
 interface Props {
   image: string;
@@ -9,6 +10,7 @@ interface Props {
 }
 
 const WorkImage = (props: Props) => {
+  const { isLoading } = useLoading();
   const [isVideo, setIsVideo] = useState(false);
   const [video, setVideo] = useState("");
   const handleMouseEnter = async () => {
@@ -36,7 +38,13 @@ const WorkImage = (props: Props) => {
             <MdArrowOutward />
           </div>
         )}
-        <img src={props.image} alt={props.alt} />
+        {/* Held back until the page is visible, then fetched in the background. */}
+        <img
+          src={props.image}
+          alt={props.alt}
+          loading={isLoading ? "lazy" : "eager"}
+          decoding="async"
+        />
         {isVideo && <video src={video} autoPlay muted playsInline loop></video>}
       </a>
     </div>

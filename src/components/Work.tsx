@@ -71,11 +71,19 @@ const Work = () => {
 
   const projects = [
     {
+      title: "Recall AI",
+      repo: "https://github.com/Adityism/recall-agent-memory",
+      category: "Time-Aware Agent Memory",
+      features:
+        "Private chat, scoped memory, Gemini and OpenAI support · 288/288 archived replay trials passed vs 234/288 for static retrieval, across 96 synthetic scenarios",
+      image: "/images/recall.webp",
+    },
+    {
       title: "CAI – Smart Campus AI",
       repo: "https://github.com/Adityism/CAI",
-      category: "AI Chatbot · RAG System",
+      category: "Campus Assistant · Knowledge Graph",
       features:
-        "FastAPI, PyTorch, MongoDB, Sentence-BERT · Contextual query routing over 700+ campus sources",
+        "Fine-tuned LLaMA-3.1, FastAPI, MongoDB · Knowledge graph from 700+ sources using NER, deduplication, and semantic clustering",
       image: "/images/cai.webp",
     },
     {

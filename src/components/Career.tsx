@@ -1,5 +1,29 @@
 import "./styles/Career.css";
 
+const jobs = [
+  {
+    company: "GreyB",
+    role: "Associate, Solutions",
+    dates: "Jan'26 – Present",
+    summary:
+      "Partner with enterprise and Fortune 500 clients to turn complex business requirements into AI-driven technical solutions, and build Java-based workflows that automate their tasks.",
+  },
+  {
+    company: "OrazoX",
+    role: "Machine Learning Intern",
+    dates: "Sep'25 – Jan'26",
+    summary:
+      "Built AI-powered fraud detection and recommendation workflows on high-dimensional transaction data, and delivered REST APIs and GCP pipelines with Vertex AI and BigQuery to bring model outputs into production.",
+  },
+  {
+    company: "IBM",
+    role: "SDE Intern (Machine Learning)",
+    dates: "Jun'25 – Aug'25",
+    summary:
+      "Engineered a production-ready document intelligence pipeline: a 2M+ record dataset and a Sentence-BERT model achieving >95% F1 across 27 categories.",
+  },
+];
+
 const Career = () => {
   return (
     <div className="career-section section-container">
@@ -12,45 +36,18 @@ const Career = () => {
           <div className="career-timeline">
             <div className="career-dot"></div>
           </div>
-          <div className="career-info-box">
-            <div className="career-info-in">
-              <div className="career-role">
-                <h4>Projectory</h4>
-                <h5>Founder</h5>
+          {jobs.map((job) => (
+            <div className="career-info-box" key={job.company}>
+              <div className="career-info-in">
+                <div className="career-role">
+                  <h4>{job.company}</h4>
+                  <h5>{job.role}</h5>
+                </div>
+                <div className="career-date-inline">{job.dates}</div>
               </div>
-              <div className="career-date-inline">Jan'25 – Present</div>
+              <p>{job.summary}</p>
             </div>
-            <p>
-              Built and shipped 25+ full-stack and AI-based software systems for
-              real clients across domains with 7-day MVP delivery cycles.
-            </p>
-          </div>
-          <div className="career-info-box">
-            <div className="career-info-in">
-              <div className="career-role">
-                <h4>IBM</h4>
-                <h5>Project Intern – Industrial Automation & Data Systems</h5>
-              </div>
-              <div className="career-date-inline">Jun'25 – Aug'25</div>
-            </div>
-            <p>
-              Designed NLP-powered classification systems using Sentence-BERT on a
-              2M+ record corpus to drive enterprise-level AI automation.
-            </p>
-          </div>
-          <div className="career-info-box">
-            <div className="career-info-in">
-              <div className="career-role">
-                <h4>‘Ek Pahel’ Welfare Society</h4>
-                <h5>Web Dev & Outreach Intern</h5>
-              </div>
-              <div className="career-date-inline">Jun'23 – Aug'23</div>
-            </div>
-            <p>
-              Rebuilt NGO website & taught 50+ students HTML/CSS/Python as part of
-              a grassroots digital empowerment initiative.
-            </p>
-          </div>
+          ))}
         </div>
       </div>
     </div>

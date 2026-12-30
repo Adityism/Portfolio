@@ -1,4 +1,10 @@
-@import url("https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap");
+@font-face {
+  font-family: "Geist";
+  src: url("/fonts/geist-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
 
 :root {
   font-family: "Geist", sans-serif;
@@ -109,6 +115,15 @@ body {
   left: 0;
   font-weight: 400;
   text-transform: uppercase;
+}
+
+.techstack-fallback {
+  max-width: 800px;
+  margin: auto;
+  padding: 320px 20px 0;
+  text-align: center;
+  font-size: 28px;
+  line-height: 1.8;
 }
 
 @media screen and (min-width: 768px) {

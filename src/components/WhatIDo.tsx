@@ -90,20 +90,21 @@ const WhatIDo = () => {
               <h3>DEVELOP</h3>
               <h4>Description</h4>
               <p>
-Build scalable platforms and production-grade web applications with strong focus on performance, architecture, and maintainability.
+                Build scalable backends, REST APIs, and data pipelines that take
+                AI models into production.
               </p>
               <h5>Skillset & tools</h5>
               <div className="what-content-flex">
-                <div className="what-tags">JavaScript</div>
-                <div className="what-tags">TypeScript</div>
-                <div className="what-tags">Three.js</div>
-                <div className="what-tags">React</div>
-                <div className="what-tags">Css</div>
-                <div className="what-tags">Node.js</div>
-                <div className="what-tags">Next.js</div>
-                <div className="what-tags">Express.js</div>
-                <div className="what-tags">PHP</div>
-                <div className="what-tags">MySql</div>
+                <div className="what-tags">Python</div>
+                <div className="what-tags">SQL</div>
+                <div className="what-tags">C++</div>
+                <div className="what-tags">Java</div>
+                <div className="what-tags">FastAPI</div>
+                <div className="what-tags">Flask</div>
+                <div className="what-tags">REST APIs</div>
+                <div className="what-tags">MongoDB</div>
+                <div className="what-tags">PostgreSQL</div>
+                <div className="what-tags">BigQuery</div>
               </div>
               <div className="what-arrow"></div>
             </div>
@@ -130,17 +131,21 @@ Build scalable platforms and production-grade web applications with strong focus
               <h3>AUTOMATE</h3>
               <h4>Description</h4>
               <p>
-Deploy custom AI systems to streamline tasks, cut friction, and drive smart automation at scale.              </p>
+                Turn business problems into AI workflows, from fraud detection to
+                document intelligence and retrieval-augmented assistants.
+              </p>
               <h5>Skillset & tools</h5>
               <div className="what-content-flex">
-                <div className="what-tags">Ensembling</div>
-                <div className="what-tags">Clustering</div>
-                <div className="what-tags">Vectorization</div>
-                <div className="what-tags">Regularization</div>
-                <div className="what-tags">Embedding</div>
-                <div className="what-tags">Inference</div>
-                <div className="what-tags">Optimization</div>
-                <div className="what-tags">Deployment</div>
+                <div className="what-tags">PyTorch</div>
+                <div className="what-tags">TensorFlow</div>
+                <div className="what-tags">Transformers</div>
+                <div className="what-tags">Hugging Face</div>
+                <div className="what-tags">LangChain</div>
+                <div className="what-tags">RAG</div>
+                <div className="what-tags">scikit-learn</div>
+                <div className="what-tags">Vertex AI</div>
+                <div className="what-tags">Docker</div>
+                <div className="what-tags">n8n</div>
               </div>
               <div className="what-arrow"></div>
             </div>

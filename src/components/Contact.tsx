@@ -10,13 +10,13 @@ const Contact = () => {
           <div className="contact-box">
             <h4>Email</h4>
             <p>
-              <a href="mailto:example@mail.com" data-cursor="disable">
+              <a href="mailto:adityism@gmail.com" data-cursor="disable">
                 adityism@gmail.com
               </a>
             </p>
             <h4>Phone</h4>
             <p>
-              <a href="tel:+9199999999" data-cursor="disable">
+              <a href="tel:+918218653583" data-cursor="disable">
                 +91 8218653583
               </a>
             </p>
@@ -61,7 +61,7 @@ const Contact = () => {
               Designed and Developed <br /> by <span>Aditya Goyal</span>
             </h2>
             <h5>
-              <MdCopyright /> 2025
+              <MdCopyright /> 2026
             </h5>
           </div>
         </div>
