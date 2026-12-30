@@ -1,6 +1,7 @@
 import { lazy, Suspense } from "react";
 import "./App.css";
 
+import ErrorBoundary from "./components/ErrorBoundary";
 import MainContainer from "./components/MainContainer";
 import { LoadingProvider } from "./context/LoadingProvider";
 
@@ -12,9 +13,11 @@ const App = () => {
     <>
       <LoadingProvider>
         <MainContainer>
-          <Suspense>
-            <CharacterModel />
-          </Suspense>
+          <ErrorBoundary fallback={null}>
+            <Suspense>
+              <CharacterModel />
+            </Suspense>
+          </ErrorBoundary>
         </MainContainer>
       </LoadingProvider>
     </>

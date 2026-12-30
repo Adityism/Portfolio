@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import "./styles/Loading.css";
 import { useLoading } from "../context/LoadingProvider";
+import { initialFX } from "./utils/initialFX";
 
 import Marquee from "react-fast-marquee";
 
@@ -15,17 +16,13 @@ const Loading = () => {
   const [loaded, setLoaded] = useState(false);
   const [clicked, setClicked] = useState(false);
 
-  // Only wait for what the first screen needs: the intro animation and the
-  // font. The 3D character streams in afterwards.
+  // Only wait for the font. The 3D character streams in afterwards.
   useEffect(() => {
     let cancelled = false;
     const reveal = async () => {
-      const [{ initialFX }] = await Promise.all([
-        import("./utils/initialFX"),
-        Promise.race([
-          document.fonts.load('600 16px "Geist"').catch(() => null),
-          wait(FONT_TIMEOUT),
-        ]),
+      await Promise.race([
+        document.fonts.load('600 16px "Geist"').catch(() => null),
+        wait(FONT_TIMEOUT),
       ]);
       if (cancelled) return;
       setLoaded(true);
